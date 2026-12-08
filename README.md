@@ -1,2 +1,26 @@
 ## Yo-kai Watch Summoning App Recreation
-Project made in godot that (tries) recreates the summoning app from the Yo-kai Watch games 
+Project made in godot that (tries) recreates the summoning app from the Yo-kai Watch games.
+
+This is a WIP and will be improved in the future. It is not perfect and does not include all yokai. Tho you can suggest yokai and contribute by contacting me on [twitter](https://x.com/alloysenz)
+<details>
+  <summary>Credits</summary>
+  
+  Ninetail, Kengo Benimaru & Earth Walker's transformation sounds, YSP watch "Y" insert line & UR Watch's insert line taken from ["Hopper 321 zx AMIGO"](https://www.youtube.com/@hopper321zxsuperbombermanr9) on youtube
+  
+  Some of the watches' sounds shared by [incineroarfan](https://x.com/incineroarfan) 
+  
+  Y Medals Assets taken from [Spriters Resources](https://www.spriters-resource.com/nintendo_switch/yschoolheroesbustlinschoollife/asset/176861/)
+  Y Gakuen Watches taken from [Spriters Resources](https://models.spriters-resource.com/nintendo_switch/yschoolheroesbustlinschoollife/)
+  
+  Some instructions and some voice lines shared by [Jinpei Jiba](https://x.com/shrimpgyoza728)
+  Frost Shogunyan and Meowpatra voices and medals found and shared by [Gripou](https://x.com/findmydrills)
+  
+  Summoning Scrolls texture shared by stringsbutalt on the [YW Modding Zone](https://discord.gg/MnPcrtww6) [Message in question](https://discord.com/channels/1053460697754898432/1146094559294660628/1359739611185676416)
+  
+  Black Diamond's medal, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made manually
+    
+</details>
+
+# **Disclaimer**
+
+Almost **ALL** of the assets were made by Level 5 for the Yo-kai Watch games. This repo and its owner are not affiliated with the company and the project is made for no commercial purpose. 
