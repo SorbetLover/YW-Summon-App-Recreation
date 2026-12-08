@@ -33,7 +33,8 @@ Currently has the medal types:
   Black Diamond's medal, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made by SorbetLover
 
   Ratty and Nyaruban medal frames made by SorbetLover and their drawings taken from the [site](https://toy.bandai.co.jp/ja/series/bariba_reverse/)
-    
+
+  Side by side medals idea taken from [Mathkk](https://github.com/Mathkk)
 </details>
 
 # **Disclaimer**
