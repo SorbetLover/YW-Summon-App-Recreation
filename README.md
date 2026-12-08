@@ -1,6 +1,8 @@
 ## Yo-kai Watch Summoning App Recreation
 Project made in godot that (tries) recreates the summoning app from the Yo-kai Watch games.
+
 <img width="1714" height="968" alt="image" src="https://github.com/user-attachments/assets/fadd3b37-8449-4e52-a1b2-ab552bb12291" />
+
 <img width="1715" height="961" alt="image" src="https://github.com/user-attachments/assets/c339d727-a6a6-40ca-ae1d-d60a4385e3cd" />
 
 This is a WIP and will be improved in the future. It is not perfect and does not include all yokai. Tho you can suggest yokai and contribute by contacting me on [twitter](https://x.com/alloysenz)
