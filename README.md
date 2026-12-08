@@ -4,6 +4,16 @@ Project made in godot that (tries) recreates the summoning app from the Yo-kai W
 <img width="1715" height="961" alt="image" src="https://github.com/user-attachments/assets/c339d727-a6a6-40ca-ae1d-d60a4385e3cd" />
 
 This is a WIP and will be improved in the future. It is not perfect and does not include all yokai. Tho you can suggest yokai and contribute by contacting me on [twitter](https://x.com/alloysenz)
+
+Currently has the medal types:
+* Default
+* Zeroshiki (some need to be labeled as U)
+* Merican
+* Dream
+* Enma
+* Buster
+* Treasure
+* Y
 <details>
   <summary>Credits</summary>
   
@@ -20,10 +30,14 @@ This is a WIP and will be improved in the future. It is not perfect and does not
   
   Summoning Scrolls texture shared by stringsbutalt on the [YW Modding Zone](https://discord.gg/MnPcrtww6) [Message in question](https://discord.com/channels/1053460697754898432/1146094559294660628/1359739611185676416)
   
-  Black Diamond's medal, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made manually
+  Black Diamond's medal, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made by SorbetLover
+
+  Ratty and Nyaruban medal frames made by SorbetLover and their drawings taken from the [site](https://toy.bandai.co.jp/ja/series/bariba_reverse/)
     
 </details>
 
 # **Disclaimer**
 
 Almost **ALL** of the assets were made by Level 5 for the Yo-kai Watch games. This repo and its owner are not affiliated with the company and the project is made for no commercial purpose. 
+
+Ratty and Nyaruban made by Bandai for the [Baribareverse](https://x.com/baribareverse) series.
