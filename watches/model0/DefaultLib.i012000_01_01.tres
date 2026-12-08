@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cws1be816ao1u"]
+
+[ext_resource type="Texture2D" uid="uid://bo0x27j3l6rjy" path="res://watches/model0_i012000_01.png" id="1_moc3t"]
+
+[resource]
+resource_name = "DefaultLib.i012000_01_01"
+render_priority = 9
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_moc3t")
+metadata/_gltf_primary_texture_coord = 0

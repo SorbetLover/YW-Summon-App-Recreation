@@ -1,0 +1,5 @@
+# Godot 4+ specific ignores
+.godot/
+/godot-git-plugin-v3.3.0
+/android/
+*.import

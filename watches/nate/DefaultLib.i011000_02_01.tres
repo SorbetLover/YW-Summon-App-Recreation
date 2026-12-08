@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://wac0eva3xuhl"]
+
+[ext_resource type="Texture2D" uid="uid://dl4eawgdng02g" path="res://watches/nate_i011000_02.png" id="1_kcnx7"]
+
+[resource]
+resource_name = "DefaultLib.i011000_02_01"
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_kcnx7")
+metallic = 1.0
+metallic_specular = 0.4
+roughness = 0.35
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,414 @@
+[gd_scene format=3 uid="uid://dd68w8jghgq1r"]
+
+[ext_resource type="Script" uid="uid://cqy7xeuy1b7g6" path="res://node_3d.gd" id="1_a0tk4"]
+[ext_resource type="AudioStream" uid="uid://0ery2d4scsav" path="res://sounds/yokai/tomnyan.ogg" id="2_a0tk4"]
+[ext_resource type="Script" uid="uid://lx00sahuqrpk" path="res://sprite_2d.gd" id="3_a0tk4"]
+[ext_resource type="Script" uid="uid://ea4oudi4f5cp" path="res://label.gd" id="4_jsk3o"]
+[ext_resource type="Script" uid="uid://bo5j4js3wbrt" path="res://tribeicons.gd" id="4_wlxy5"]
+[ext_resource type="Script" uid="uid://dgshxmsvw4vfe" path="res://dreamlights.gd" id="5_jka67"]
+[ext_resource type="Script" uid="uid://cscbhu8g15ic6" path="res://mobileshits.gd" id="5_wc5p8"]
+[ext_resource type="Script" uid="uid://c138q4dolh8t2" path="res://debuginfo.gd" id="9_4arys"]
+[ext_resource type="ArrayMesh" uid="uid://4w36aagwhk5j" path="res://medals/medal.obj" id="9_6iypd"]
+[ext_resource type="Script" uid="uid://c8fb1uub00tsy" path="res://inspector.gd" id="9_tereu"]
+[ext_resource type="Script" uid="uid://db2hr1ktqp1m" path="res://sub_viewport_container.gd" id="10_cdqbm"]
+[ext_resource type="Script" uid="uid://cqhck0hu7nney" path="res://scrldown.gd" id="13_imku0"]
+[ext_resource type="Script" uid="uid://cejokc888ayji" path="res://modelulight.gd" id="14_3v7ru"]
+[ext_resource type="Script" uid="uid://dytjlwgigxr62" path="res://scrlup.gd" id="14_wlxy5"]
+[ext_resource type="PackedScene" uid="uid://cu11cv7y5tio2" path="res://watches/spiral.glb" id="15_3v7ru"]
+[ext_resource type="Script" uid="uid://bq2e4qvqs5nqp" path="res://watches/spiral.gd" id="16_tcnuu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.09019608, 0.12156863, 0.13725491, 1)
+ground_horizon_color = Color(0.33853936, 0.34443495, 0.35624412, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+background_energy_multiplier = 1.67
+sky = SubResource("Sky_noarx")
+sdfgi_bounce_feedback = 0.0
+glow_enabled = true
+glow_levels/2 = 16.0
+glow_levels/3 = 12.93
+glow_levels/4 = 16.0
+glow_levels/7 = 3.55
+glow_blend_mode = 0
+glow_hdr_threshold = 1.3
+glow_hdr_scale = 1.57
+
+[sub_resource type="Gradient" id="Gradient_imku0"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.3403393, 0.34033933, 0.3403393, 0.6431373)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mlih7"]
+gradient = SubResource("Gradient_imku0")
+width = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_oey1o"]
+font_size = 20
+
+[sub_resource type="Gradient" id="Gradient_noarx"]
+colors = PackedColorArray(0.5568628, 0.6039216, 0.6509804, 0.7647059, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_u43kj"]
+gradient = SubResource("Gradient_noarx")
+width = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_oey1o"]
+radius = 0.03
+height = 0.07
+radial_segments = 8
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u43kj"]
+transparency = 1
+cull_mode = 1
+no_depth_test = true
+shading_mode = 2
+metallic_specular = 0.0
+emission = Color(0.99982935, 0.108834215, 0.18507814, 1)
+emission_energy_multiplier = 2.23
+
+[sub_resource type="Gradient" id="Gradient_tereu"]
+colors = PackedColorArray(0, 0, 0, 0.56078434, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tr4f7"]
+gradient = SubResource("Gradient_tereu")
+width = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iypd"]
+shading_mode = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6iypd"]
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bjcgn"]
+height = 1.8969727
+radial_segments = 8
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tr4f7"]
+transparency = 1
+emission_enabled = true
+emission = Color(12.093519, 18.891998, 6.7790046, 1)
+emission_on_uv2 = true
+
+[node name="Node3D" type="Node3D" unique_id=7843696]
+script = ExtResource("1_a0tk4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=770042608]
+environment = SubResource("Environment_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=200871174]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.09913337, 12.714561, 0.42559385)
+light_energy = 0.366
+directional_shadow_mode = 0
+sky_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1731355216]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.87, 0)
+keep_aspect = 0
+
+[node name="yokainame" type="AudioStreamPlayer2D" parent="." unique_id=17327267]
+stream = ExtResource("2_a0tk4")
+volume_db = 7.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=483031562]
+stream = ExtResource("2_a0tk4")
+
+[node name="tribesong" type="AudioStreamPlayer2D" parent="." unique_id=1919582388]
+stream = ExtResource("2_a0tk4")
+
+[node name="other" type="AudioStreamPlayer2D" parent="." unique_id=997019512]
+stream = ExtResource("2_a0tk4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=108209141]
+script = ExtResource("3_a0tk4")
+
+[node name="medalcontainer" type="Sprite2D" parent="Sprite2D" unique_id=1200560394]
+
+[node name="bg" type="Sprite2D" parent="Sprite2D" unique_id=1216545878]
+position = Vector2(588.24994, 336.25)
+scale = Vector2(1177.4999, 673.50006)
+texture = SubResource("GradientTexture1D_mlih7")
+
+[node name="OptionButton" type="OptionButton" parent="Sprite2D" unique_id=1733996203]
+z_index = 21
+offset_left = 137.0
+offset_top = 17.0
+offset_right = 382.0
+offset_bottom = 48.0
+selected = 0
+item_count = 4
+popup/item_0/text = "None"
+popup/item_0/id = 0
+popup/item_1/text = "Tribe"
+popup/item_1/id = 1
+popup/item_2/text = "Name"
+popup/item_2/id = 2
+popup/item_3/text = "Game"
+popup/item_3/id = 3
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=1012881109]
+z_index = 21
+offset_left = 3.0
+offset_top = 10.0
+offset_right = 168.0
+offset_bottom = 54.0
+text = "Sort By"
+label_settings = SubResource("LabelSettings_oey1o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tribeicons" type="Node2D" parent="Sprite2D" unique_id=354579719]
+script = ExtResource("4_wlxy5")
+
+[node name="incomp" type="Sprite2D" parent="." unique_id=1896578717]
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+position = Vector2(566.5, 334.1427)
+scale = Vector2(1171.0001, 123.71463)
+texture = SubResource("GradientTexture1D_u43kj")
+
+[node name="Label" type="Label" parent="." unique_id=1999761988]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(50, 50)
+offset_left = 258.0
+offset_top = 234.0
+offset_right = 893.0
+offset_bottom = 432.0
+theme_override_font_sizes/font_size = 20
+text = "Hovernyan is incompatible with this watch"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("4_jsk3o")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=225450325]
+
+[node name="dreamlights" type="Node3D" parent="." unique_id=385926157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0047754645, 0)
+script = ExtResource("5_jka67")
+
+[node name="light7" type="MeshInstance3D" parent="dreamlights" unique_id=1035386120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30821174, 0.56210285, 0)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light3" type="MeshInstance3D" parent="dreamlights" unique_id=1596507611]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.30821174, 0.56210285, 2.6944726e-08)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light1" type="MeshInstance3D" parent="dreamlights" unique_id=720809560]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 0, 0.5091397, 0.31528795)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light5" type="MeshInstance3D" parent="dreamlights" unique_id=2137575935]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9802322e-08, 0.56210285, -0.30821174)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light8" type="MeshInstance3D" parent="dreamlights" unique_id=1369768249]
+transform = Transform3D(0.70710677, -3.090862e-08, -0.70710677, 3.090862e-08, 1, -1.28027695e-08, 0.70710677, -1.28027695e-08, 0.70710677, 0.2179386, 0.56210285, 0.21793862)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light4" type="MeshInstance3D" parent="dreamlights" unique_id=1016879057]
+transform = Transform3D(-0.7071068, -3.090862e-08, 0.7071067, -3.090862e-08, 1, 1.2802767e-08, -0.7071067, -1.28027695e-08, -0.7071068, -0.21793865, 0.56210285, -0.2179386)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light2" type="MeshInstance3D" parent="dreamlights" unique_id=1455035981]
+transform = Transform3D(-0.7071068, -3.090862e-08, -0.7071067, -1.2802771e-08, 1, -3.090862e-08, 0.7071067, -1.28027695e-08, -0.7071068, -0.21793863, 0.56210285, 0.21793862)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="light6" type="MeshInstance3D" parent="dreamlights" unique_id=1203456307]
+transform = Transform3D(0.7071067, -3.090862e-08, 0.7071068, 1.2802768e-08, 1, 3.090862e-08, -0.7071068, -1.28027695e-08, 0.7071067, 0.21793857, 0.56210285, -0.21793865)
+visible = false
+mesh = SubResource("SphereMesh_oey1o")
+surface_material_override/0 = SubResource("StandardMaterial3D_u43kj")
+
+[node name="inspector" type="Node2D" parent="." unique_id=74313613]
+visible = false
+z_index = 30
+script = ExtResource("9_tereu")
+
+[node name="Sprite2D" type="Sprite2D" parent="inspector" unique_id=779997904]
+position = Vector2(599.00006, 329)
+scale = Vector2(1512.345, 791.71533)
+texture = SubResource("GradientTexture1D_tr4f7")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="inspector" unique_id=1482409262]
+offset_left = 430.00003
+offset_top = 180.00002
+offset_right = 686.00006
+offset_bottom = 436.0
+scale = Vector2(2.0468428, 2.0468428)
+pivot_offset = Vector2(128, 128)
+mouse_filter = 2
+script = ExtResource("10_cdqbm")
+
+[node name="SubViewport" type="SubViewport" parent="inspector/SubViewportContainer" unique_id=1356900214]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="inspector/SubViewportContainer/SubViewport" unique_id=452618921]
+transform = Transform3D(-0.0026429181, -0.15711793, -1.2968987, 1.3052611, 0.053381775, -0.009127124, 0.054091893, -1.2958024, 0.15687487, 0, -1.1904788, 0)
+mesh = ExtResource("9_6iypd")
+surface_material_override/0 = SubResource("StandardMaterial3D_6iypd")
+
+[node name="Camera3D" type="Camera3D" parent="inspector/SubViewportContainer/SubViewport" unique_id=657458914]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.9057517, 0)
+fov = 65.5
+size = 5.735
+
+[node name="name" type="Label" parent="inspector" unique_id=2096670555]
+offset_left = 218.0
+offset_top = 6.0
+offset_right = 938.0
+offset_bottom = 51.0
+theme_override_font_sizes/font_size = 32
+text = "aaaa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="compw" type="Label" parent="inspector" unique_id=602172332]
+custom_maximum_size = Vector2(300, -1)
+offset_left = 38.0
+offset_top = 199.0
+offset_right = 338.0
+offset_bottom = 244.0
+theme_override_font_sizes/font_size = 25
+text = "Compatible With"
+
+[node name="debuginfo" type="Label" parent="." unique_id=2146602350]
+visible = false
+z_index = 20
+offset_left = 21.0
+offset_top = 32.0
+offset_right = 234.0
+offset_bottom = 89.0
+text = "AAAAAAaaaaa"
+label_settings = SubResource("LabelSettings_6iypd")
+script = ExtResource("9_4arys")
+
+[node name="mobileshits" type="Node2D" parent="." unique_id=1526541938]
+script = ExtResource("5_wc5p8")
+
+[node name="watchchange" type="Button" parent="mobileshits" unique_id=258772491]
+offset_left = 1004.0
+offset_top = 503.0
+offset_right = 1104.0
+offset_bottom = 598.0
+
+[node name="watchchange2" type="Button" parent="mobileshits" unique_id=1766174469]
+offset_left = 893.0
+offset_top = 503.0
+offset_right = 993.0
+offset_bottom = 598.0
+
+[node name="scrldown" type="Button" parent="mobileshits" unique_id=22198540]
+z_index = 25
+offset_left = 1025.0
+offset_top = 563.53735
+offset_right = 1075.0
+offset_bottom = 613.53735
+scale = Vector2(2.2685819, 1.2477676)
+script = ExtResource("13_imku0")
+
+[node name="slsc" type="Button" parent="mobileshits" unique_id=1849572422]
+offset_left = 41.0
+offset_top = 501.99997
+offset_right = 91.0
+offset_bottom = 596.8801
+scale = Vector2(2.2685819, 1.2477676)
+script = ExtResource("13_imku0")
+
+[node name="scrlup" type="Button" parent="mobileshits" unique_id=1108612528]
+z_index = 25
+offset_left = 1026.0
+offset_top = 548.2687
+offset_right = 1076.0
+offset_bottom = 598.2687
+scale = Vector2(2.2269967, -1.2453737)
+script = ExtResource("14_wlxy5")
+
+[node name="interact" type="Button" parent="mobileshits" unique_id=1665756539]
+offset_right = 451.0
+offset_bottom = 451.0
+
+[node name="medalthing" type="Button" parent="mobileshits" unique_id=1227431756]
+offset_left = 456.0
+offset_top = 552.0
+offset_right = 759.0
+offset_bottom = 705.0
+
+[node name="medalmiddle" type="Button" parent="mobileshits" unique_id=314902608]
+offset_left = 451.0
+offset_top = 199.0
+offset_right = 754.0
+offset_bottom = 502.0
+
+[node name="medalleft" type="Button" parent="mobileshits" unique_id=1824712250]
+offset_left = 451.0
+offset_top = 199.0
+offset_right = 754.0
+offset_bottom = 502.0
+
+[node name="medalright" type="Button" parent="mobileshits" unique_id=1974913799]
+offset_left = 451.0
+offset_top = 199.0
+offset_right = 754.0
+offset_bottom = 502.0
+
+[node name="modelulight" type="MeshInstance3D" parent="." unique_id=16752562]
+transform = Transform3D(0.294592, 0, 0, 0, -2.0168982e-09, 0.21806127, 0, -0.046141244, -9.531759e-09, 0, 0.4836691, -0.33386087)
+visible = false
+mesh = SubResource("CapsuleMesh_bjcgn")
+surface_material_override/0 = SubResource("StandardMaterial3D_tr4f7")
+script = ExtResource("14_3v7ru")
+
+[node name="spiral" parent="." unique_id=1431524038 instance=ExtResource("15_3v7ru")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("16_tcnuu")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1007511255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.830366, 0)
+light_indirect_energy = 0.0
+omni_range = 0.562
+omni_attenuation = 1.923
+
+[connection signal="finished" from="yokainame" to="." method="_on_audio_stream_player_2d_finished"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]
+[connection signal="finished" from="tribesong" to="." method="_on_audio_stream_player_2d_finished"]
+[connection signal="finished" from="other" to="." method="_on_audio_stream_player_2d_finished"]
+[connection signal="item_selected" from="Sprite2D/OptionButton" to="Sprite2D" method="_on_option_button_item_selected"]
+[connection signal="pressed" from="mobileshits/watchchange" to="." method="_on_watchchange_pressed"]
+[connection signal="pressed" from="mobileshits/watchchange2" to="." method="_on_watchchange_2_pressed"]
+[connection signal="button_down" from="mobileshits/scrldown" to="Sprite2D" method="_on_scrldown_button_down"]
+[connection signal="button_up" from="mobileshits/scrldown" to="Sprite2D" method="_on_scrldown_button_up"]
+[connection signal="button_down" from="mobileshits/slsc" to="." method="_on_slsc_button_down"]
+[connection signal="button_down" from="mobileshits/scrlup" to="Sprite2D" method="_on_scrlup_button_down"]
+[connection signal="button_up" from="mobileshits/scrlup" to="Sprite2D" method="_on_scrlup_button_up"]
+[connection signal="button_down" from="mobileshits/interact" to="." method="_on_interact_button_down"]
+[connection signal="button_up" from="mobileshits/medalthing" to="." method="_on_medalthing_button_up"]
+[connection signal="button_up" from="mobileshits/medalmiddle" to="." method="_on_medalmiddle_button_up"]
+[connection signal="button_up" from="mobileshits/medalleft" to="." method="_on_medalleft_button_up"]
+[connection signal="button_up" from="mobileshits/medalright" to="." method="_on_medalright_button_up"]
