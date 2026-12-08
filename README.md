@@ -13,6 +13,7 @@ This is a WIP and will be improved in the future. It is not perfect and does not
   Y Gakuen Watches taken from [Spriters Resources](https://models.spriters-resource.com/nintendo_switch/yschoolheroesbustlinschoollife/)
   
   Some instructions and some voice lines shared by [Jinpei Jiba](https://x.com/shrimpgyoza728)
+  
   Frost Shogunyan and Meowpatra voices and medals found and shared by [Gripou](https://x.com/findmydrills)
   
   Summoning Scrolls texture shared by stringsbutalt on the [YW Modding Zone](https://discord.gg/MnPcrtww6) [Message in question](https://discord.com/channels/1053460697754898432/1146094559294660628/1359739611185676416)
