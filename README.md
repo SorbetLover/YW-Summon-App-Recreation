@@ -31,6 +31,8 @@ Currently has the medal types:
   Crystal Shogunyan and Meowpatra voices and medals found and shared by [Gripou](https://x.com/findmydrills)
   
   Summoning Scrolls texture shared by stringsbutalt on the [YW Modding Zone](https://discord.gg/MnPcrtww6) [Message in question](https://discord.com/channels/1053460697754898432/1146094559294660628/1359739611185676416)
+
+  Eyepo's medal taken from [Eyepo's twitter account](https://x.com/EyepoYKW)
   
   Black Diamond's medal, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made by SorbetLover
 
