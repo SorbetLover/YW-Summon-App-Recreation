@@ -203,6 +203,7 @@ func incompatible(yokai, watch):
 		"nyanses ii": yokai = "Nyanses II"
 		"neko ii gold": yokai = "Neko II Gold"
 		"wack o lantern": yokai = "Wack o' Latern"
+		"hanako san": yokai = "Hanako-san"
 	if yokai.to_lower() == "babblong" && randi_range(0, 100) <= 2:
 		yokai = "Joe Applebrook"
 	if yokai.to_lower() == "unfairy" && randi_range(0, 100) <= 2:

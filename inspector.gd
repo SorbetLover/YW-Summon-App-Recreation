@@ -48,6 +48,9 @@ func showMedal(yokai, curmedal = 0):
 			$name.text = "Nyanses II"
 		"neko ii gold":
 			$name.text = "Neko II Gold"
+		"hanako san":
+			$name.text = "Hanako-san			"
+			
 	$compw.text = "Compatible with"
 	if get_parent().medals.get(yokai).get("compatible") != null:
 		for i in get_parent().medals.get(yokai).get("compatible"):

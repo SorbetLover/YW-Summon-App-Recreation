@@ -1166,26 +1166,28 @@ func sequencef(lemedal):
 				
 				_: t=  $tribesong.stream.get_length()
 			await get_tree().create_timer(t).timeout
+			var ynl:float = 0.5
 			if ResourceLoader.exists("res://sounds/yokai/"+curYokai+".ogg"):
 				$yokainame.stream = load("res://sounds/yokai/"+curYokai+".ogg");
 				$yokainame.play(); 
 				$yokainame.volume_db = 7
-				if medals.get(curYokai).get("tribe") == "enma" || ["aristokat", "duke doggy", "zazel", "zazelmare", "alicktokat", "duke drooly"].has(curYokai):
-					await get_tree().create_timer($yokainame.stream.get_length() + 0.1).timeout	
-					$other.stream = load("res://sounds/modelu/enmafinal.ogg");
-					$other.play(); 
-					$other.volume_db = 2
+				ynl = $yokainame.stream.get_length()
+			if medals.get(curYokai).get("tribe") == "enma" || ["aristokat", "duke doggy", "zazel", "zazelmare", "alicktokat", "duke drooly"].has(curYokai):
+				await get_tree().create_timer(ynl).timeout	
+				$other.stream = load("res://sounds/modelu/enmafinal.ogg");
+				$other.play(); 
+				$other.volume_db = 2
+			else:
+				await get_tree().create_timer(ynl).timeout	
+				$other.volume_db = 0
+				if song == "legend":
+					$other.stream = load("res://sounds/modelu/UAppearLegendary.ogg");
 				else:
-					await get_tree().create_timer($yokainame.stream.get_length() + 0.1).timeout	
-					$other.volume_db = 0
-					if song == "legend":
-						$other.stream = load("res://sounds/modelu/UAppearLegendary.ogg");
-					else:
-						$other.stream = load("res://sounds/show.ogg");
-						
-					$other.play(); 
-				await get_tree().create_timer($other.stream.get_length() + 1).timeout	
-				$yokainame.volume_db = 7
+					$other.stream = load("res://sounds/show.ogg");
+					
+				$other.play(); 
+			await get_tree().create_timer($other.stream.get_length() + 1).timeout	
+			$yokainame.volume_db = 7
 
 
 			var sass = get_tree().create_tween()
