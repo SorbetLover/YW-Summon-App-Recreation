@@ -578,7 +578,34 @@ var medals = {
 		"game": "yg",
 		"compatible": ["modelu", "dream", "ysp", "ur"],
 	},
-
+	"fubuki himekawa": {
+		"tribe": "mysterious",
+		"game": "yg"		
+	},
+	"ranto kirigakure": {
+		"tribe": "shady",
+		"game": "yg"		
+	},
+	"chiaki hebiyama": {
+		"tribe": "slippery",
+		"game": "yg"		
+	},
+	"emma daiouji": {
+		"tribe": "enma",
+		"game": "yg"		
+	},
+	"natsuki enra": {
+		"tribe": "mysterious",
+		"game": "yg"		
+	},
+	"hanako san": {
+		"tribe": "eerie",
+		"game": "yg"		
+	},
+	"nayu kuruhoshi": {
+		"tribe": "mysterious",
+		"game": "yg"		
+	},
 }
 var inspecting = false
 

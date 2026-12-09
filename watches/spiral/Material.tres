@@ -9,4 +9,5 @@ cull_mode = 2
 albedo_texture = ExtResource("1_c1je5")
 roughness = 0.5
 emission_enabled = true
+emission_energy_multiplier = 2.0
 metadata/_gltf_primary_texture_coord = 0

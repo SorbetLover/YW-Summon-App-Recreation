@@ -140,7 +140,9 @@ func sortMedals(index):
 		if index == 1:
 			slimit = 8 * 65
 		if index == 3:
-			slimit = 5 * 65
+			slimit = 6 * 65
+		if index == 0 or index == 2:
+			slimit = 0 
 	var nnm = 0
 	if index == 1:
 		for i in ["brave", "mysterious", "tough", "charming", "heartful", "shady", "eerie", "slippery", "kaima","enma"]:
