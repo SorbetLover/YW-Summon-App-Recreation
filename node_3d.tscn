@@ -16,8 +16,9 @@
 [ext_resource type="Script" uid="uid://dytjlwgigxr62" path="res://scrlup.gd" id="14_wlxy5"]
 [ext_resource type="PackedScene" uid="uid://cu11cv7y5tio2" path="res://watches/spiral.glb" id="15_3v7ru"]
 [ext_resource type="Script" uid="uid://bq2e4qvqs5nqp" path="res://watches/spiral.gd" id="16_tcnuu"]
+[ext_resource type="Shader" uid="uid://lecgc53678f1" path="res://scr/node_3d.gdshader" id="17_i0g27"]
 [ext_resource type="Texture2D" uid="uid://b3k80qa7r1bun" path="res://img/modelUbg.png" id="17_tuemg"]
-[ext_resource type="Script" uid="uid://bj8rx5b033css" path="res://ubg.gd" id="18_i0g27"]
+[ext_resource type="Script" uid="uid://cb42cukpy37cp" path="res://scr/ubg.gd" id="19_ealrb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -98,6 +99,18 @@ transparency = 1
 emission_enabled = true
 emission = Color(12.093519, 18.891998, 6.7790046, 1)
 emission_on_uv2 = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_oey1o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ux0xa"]
+render_priority = 0
+shader = ExtResource("17_i0g27")
+shader_parameter/albedo_texture = ExtResource("17_tuemg")
+shader_parameter/uTime = 1.0
+shader_parameter/frequency = 1.0
+shader_parameter/speed = 1.0
+shader_parameter/amplitude = 0.04
+shader_parameter/alpha = 1.0
 
 [node name="Node3D" type="Node3D" unique_id=7843696]
 script = ExtResource("1_a0tk4")
@@ -397,12 +410,11 @@ light_indirect_energy = 0.0
 omni_range = 0.562
 omni_attenuation = 1.923
 
-[node name="Ubg" type="Sprite3D" parent="." unique_id=701229062]
-transform = Transform3D(2.9080381, 0, 0, 0, -1.2711439e-07, 2.9080381, 0, -2.9080381, -1.2711439e-07, 0, 0, 0)
-modulate = Color(1, 1, 1, 0)
-double_sided = false
-texture = ExtResource("17_tuemg")
-script = ExtResource("18_i0g27")
+[node name="Ubg" type="MeshInstance3D" parent="." unique_id=1519292363]
+transform = Transform3D(7.26348, 0, 0, 0, -1.5874838e-07, 0.02837297, 0, -3.63174, -1.2402217e-09, 0, 0, 0)
+mesh = SubResource("QuadMesh_oey1o")
+surface_material_override/0 = SubResource("ShaderMaterial_ux0xa")
+script = ExtResource("19_ealrb")
 
 [connection signal="finished" from="yokainame" to="." method="_on_audio_stream_player_2d_finished"]
 [connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]
