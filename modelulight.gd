@@ -130,7 +130,7 @@ var _jimin = 0
 func _process(delta: float) -> void:
 	if loopalp:
 		_jancu+=delta * 8
-		lemat.albedo_color.a = 0.5 + 0.5 * sin(_jancu)
+		lemat.albedo_color.a = 0.7 + 0.3 * sin(_jancu)
 	if colorinterp:
 		_jimin = delta*4
 		if not forcealphafade:

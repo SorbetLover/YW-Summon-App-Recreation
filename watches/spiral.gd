@@ -1,33 +1,41 @@
 extends Node3D
 var doinganim:bool = false
 var fadeout:bool = false
-var mat:StandardMaterial3D
+var mat:ShaderMaterial
+var range:float = 8.0
 @onready var glow = get_parent().get_node("OmniLight3D")
 func _ready() -> void:
-	mat = load("res://watches/spiral/Material.tres")
+	#mat = load("res://watches/spiral/Material.tres")
+	mat = ShaderMaterial.new()
+	mat.shader = load("res://scr/spiral.gdshader")
+	
 	$Spiral_003.set_surface_override_material(0, mat)
 	self.visible = false
-	mat.albedo_color.a = 0
-	#get_parent().get_node()
 	glow.light_energy = 0
 	glow.visible = false
+	range = 8
+	mat.set_shader_parameter("range", 8)
+	self.scale = Vector3(2.5,2.5,2.5)
+var areplace:float = 1.0
 func _process(delta: float) -> void:
-	if doinganim:
-		if not fadeout and not glow.light_energy > 16:
-			#glow.light_energy += delta*5
-			glow.light_energy = lerp(glow.light_energy, 1.0, delta)
-		self.rotation.y += delta*10
-		self.scale.x += delta*1.5
-		self.scale.y += delta*1.1
-		self.scale.z += delta*1.5
-		if fadeout:
-			#mat.albedo_color.a -= delta*0.75
-			mat.albedo_color.a = lerp(mat.albedo_color.a, 0.0, delta*6) 
-			#glow.light_energy -= delta*0.75
-			glow.light_energy = mat.albedo_color.a
-		if fadeout and glow.light_energy < 0.05:
-			glow.visible = false
+	print(mat.get_shader_parameter("range"))
+	if doinganim and not fadeout:
+		range -= delta * 5
+		#range = 4
+		glow.light_energy = lerp(glow.light_energy, 3.0, delta)
+	if fadeout:
+		areplace = lerp(areplace, 0.0, delta * 7)
+		glow.light_energy = lerp(glow.light_energy, 0.0, delta*3)
+		
+	mat.set_shader_parameter("range", range)
+	mat.set_shader_parameter("areplace", areplace)
+	mat.set_shader_parameter("albedo_texture", load("res://watches/spiral_spiral.png"))
+
 func anim(delay):
+	range = 8
+	areplace = 1
+	mat.set_shader_parameter("range", 8)
+
 	var color: Color
 	match(get_parent().getyokai().get("tribe")):
 		"charming":
@@ -53,18 +61,15 @@ func anim(delay):
 		_:
 			color = Color(1.496, 0.0, 0.0, 1.0)
 	glow.visible = true
-	
-	glow.light_energy = 0
+	mat.set_shader_parameter("colort", color)
 	glow.light_color = color
-	mat.emission = color
-	mat.albedo_color = color
 	self.visible = true
-	mat.albedo_color.a = 1
-	self.scale = Vector3(0.3,0.3,0.3)
 	self.rotation.y = 0
 	await(get_tree().create_timer(delay).timeout)
+	mat.set_shader_parameter("range", 8)
 	doinganim = true
-	await(get_tree().create_timer(1.8).timeout)
+
+	await(get_tree().create_timer(1.5 ).timeout)
 	fadeout = true
 func stop():
 	glow.visible = false
@@ -72,4 +77,3 @@ func stop():
 	fadeout = false
 	doinganim = false
 	self.visible = false
-	mat.albedo_color.a = 0

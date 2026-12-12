@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode unshaded;
 uniform sampler2D albedo_texture: source_color;
 uniform float uTime = 1;
 uniform float frequency = 5;
@@ -12,6 +13,6 @@ void fragment() {
 	vec2 uv2 = vec2(UV.x, UV.y);
 	uv2.x += offsetX;
 	vec4 tex = texture(albedo_texture, uv2);
-	ALBEDO = tex.rgb * vec3(2.0,2.0,2.0);
+	ALBEDO = tex.rgb;
 	ALPHA = alpha;
 }
