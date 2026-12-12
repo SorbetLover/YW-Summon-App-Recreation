@@ -244,7 +244,8 @@ func sequence(wich):
 		elap       = 0.0
 		ellop      = 0
 		loopt      = 0.05
-		maxloop    = randi_range(64+22, 82+22) + 128    # inteiro, não randf_range
+		#maxloop    = randi_range(64+22, 82+22) + 128  
+		maxloop = int(songlen) * 20 + randi_range(0, 8)
 		loop       = true
 		#elapmult = 1
 		#print(songlen)

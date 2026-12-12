@@ -605,7 +605,7 @@ var medals = {
 	"nayu kuruhoshi": {
 		"tribe": "mysterious",
 		"game": "yg"		
-	},
+	}
 }
 var inspecting = false
 
@@ -966,7 +966,7 @@ func sequence():
 		return
 	#if not medals.get(curYokai).get("compatible").has(wat):
 	if not watchcomp.get(watches[watch]).has(gmedal()):
-		if not watches[watch] == "f" && not gmedal() == "":
+		if not watches[watch] == "" && not gmedal() == "":
 			incompatible(lemedal)
 			return
 	if wat == "ysp" or wat == "ur":
@@ -977,7 +977,7 @@ func sequence():
 			print("asdjdjdjdjdjdj")
 			incompatible(lemedal)
 			return
-	if watches[watch] == "dream" && gmedal() != "_y":
+	if watches[watch] == "dream":
 		sequencef(lemedal)
 		return
 	if wat == "modelu":
@@ -1144,6 +1144,9 @@ func sequencef(lemedal):
 			await get_tree().create_timer(0.17).timeout
 			var ass = get_tree().create_tween()
 			ass.tween_property(lemedal, "position", Vector3(0,0.55,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+			ass.tween_callback(func():
+				$Ubg.anim(true)
+			)
 			$tribesong.stream = load("sounds/"+watches[watch] +"/"+song+".ogg");
 			$tribesong.play(); 
 			await get_tree().create_timer(1.2).timeout
@@ -1166,6 +1169,7 @@ func sequencef(lemedal):
 				
 				_: t=  $tribesong.stream.get_length()
 			await get_tree().create_timer(t).timeout
+			
 			var ynl:float = 0.5
 			if ResourceLoader.exists("res://sounds/yokai/"+curYokai+".ogg"):
 				$yokainame.stream = load("res://sounds/yokai/"+curYokai+".ogg");
@@ -1186,10 +1190,12 @@ func sequencef(lemedal):
 					$other.stream = load("res://sounds/show.ogg");
 					
 				$other.play(); 
-			await get_tree().create_timer($other.stream.get_length() + 1).timeout	
+			await get_tree().create_timer($other.stream.get_length() + 1).timeout
+				
 			$yokainame.volume_db = 7
 
 
+			$Ubg.anim(false)
 			var sass = get_tree().create_tween()
 			$modelulight.anim(false, 0,0)
 			sass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.20)

@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://dytjlwgigxr62" path="res://scrlup.gd" id="14_wlxy5"]
 [ext_resource type="PackedScene" uid="uid://cu11cv7y5tio2" path="res://watches/spiral.glb" id="15_3v7ru"]
 [ext_resource type="Script" uid="uid://bq2e4qvqs5nqp" path="res://watches/spiral.gd" id="16_tcnuu"]
+[ext_resource type="Texture2D" uid="uid://b3k80qa7r1bun" path="res://img/modelUbg.png" id="17_tuemg"]
+[ext_resource type="Script" uid="uid://bj8rx5b033css" path="res://ubg.gd" id="18_i0g27"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -394,6 +396,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.830366, 0)
 light_indirect_energy = 0.0
 omni_range = 0.562
 omni_attenuation = 1.923
+
+[node name="Ubg" type="Sprite3D" parent="." unique_id=701229062]
+transform = Transform3D(2.9080381, 0, 0, 0, -1.2711439e-07, 2.9080381, 0, -2.9080381, -1.2711439e-07, 0, 0, 0)
+modulate = Color(1, 1, 1, 0)
+double_sided = false
+texture = ExtResource("17_tuemg")
+script = ExtResource("18_i0g27")
 
 [connection signal="finished" from="yokainame" to="." method="_on_audio_stream_player_2d_finished"]
 [connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]
