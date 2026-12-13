@@ -17,6 +17,7 @@ func _ready() -> void:
 			$interact.modulate.a = 0
 			$medalmiddle.modulate.a = 0
 			$medalright.modulate.a = 0
+			$medalthing.modulate.a = 0
 			$medalleft.modulate.a = 0
 		dpos[0]=($scrlup.position.y)
 		dpos[1]=($scrldown.position.y)

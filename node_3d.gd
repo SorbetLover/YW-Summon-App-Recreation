@@ -1,7 +1,7 @@
 extends Node3D
 
 signal spacekey
-var debuggingandroid:bool = false
+var debuggingandroid:bool = false 
 var language:String = ""
 var langs = ["", "es"]
 var dream_tribecolor:bool = false
@@ -951,8 +951,8 @@ func sequence():
 	if lemedal.get_meta("rotated") == true:
 		wrongway(lemedal)
 		return
-	if  Input.is_key_pressed(KEY_SHIFT):	
-		if wat == "nate" && (getyokai().get("tribe") == "enma" or getyokai().get("tribe") == "wicked"):
+	if  Input.is_key_pressed(KEY_SHIFT) or $Sprite2D/CheckBox.button_pressed				:	
+		if wat == "nate" && (getyokai().get("tribe") == "enma" or getyokai().get("tribe") == "kaima"):
 			incompatible(lemedal)
 			return
 		elif wat == "model0" && getyokai().get("tribe")  == "enma":
@@ -1535,8 +1535,10 @@ func sequencef(lemedal):
 			$AudioStreamPlayer2D.stream = load("res://sounds/model0/"+song+".ogg");
 			$AudioStreamPlayer2D.play(); 
 			await spacekey
-			get_tree().create_tween().tween_property($Camera3D, "position", $Camera3D.position + Vector3(0,2,0), 3)
-			
+			var eff = func():
+				await(get_tree().create_timer(1).timeout)
+				get_tree().create_tween().tween_property($Camera3D, "position", $Camera3D.position + Vector3(0,1.9,0), 3)
+			eff.call()
 			$ywatch/AnimationPlayer.speed_scale = 1
 			$ywatch/AnimationPlayer.play("spinleft")
 			model_0_looping = false
@@ -1551,7 +1553,7 @@ func sequencef(lemedal):
 			#get_tree().create_tween().tween_property($WorldEnvironment.environment.sky.sky_material, "ground_bottom_color:b", 32/255.0, 1)
 			
 			
-			get_tree().create_tween().tween_property($Camera3D, "position", $Camera3D.position + Vector3(0,2,0), 3)
+			#get_tree().create_tween().tween_property($Camera3D, "position", $Camera3D.position + Vector3(0,2,0), 3)
 			
 			$AudioStreamPlayer2D.stream = load("res://sounds/model0/"+lang+"summoning_"+song+".ogg");
 			$AudioStreamPlayer2D.play(); 

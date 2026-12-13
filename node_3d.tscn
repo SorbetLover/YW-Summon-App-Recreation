@@ -182,6 +182,23 @@ vertical_alignment = 1
 [node name="tribeicons" type="Node2D" parent="Sprite2D" unique_id=354579719]
 script = ExtResource("4_wlxy5")
 
+[node name="CheckBox" type="CheckBox" parent="Sprite2D" unique_id=698132583]
+offset_left = 577.0
+offset_right = 601.0
+offset_bottom = 24.0
+scale = Vector2(2.5, 2.5)
+
+[node name="Label2" type="Label" parent="Sprite2D" unique_id=1803794968]
+z_index = 21
+offset_left = 430.0
+offset_top = 8.0
+offset_right = 595.0
+offset_bottom = 52.0
+text = "Force medal"
+label_settings = SubResource("LabelSettings_oey1o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="incomp" type="Sprite2D" parent="." unique_id=1896578717]
 modulate = Color(1, 1, 1, 0)
 z_index = -2
@@ -311,7 +328,6 @@ offset_top = 199.0
 offset_right = 338.0
 offset_bottom = 244.0
 theme_override_font_sizes/font_size = 25
-text = "Compatible With"
 
 [node name="debuginfo" type="Label" parent="." unique_id=2146602350]
 visible = false

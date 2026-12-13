@@ -15,16 +15,17 @@ func _ready() -> void:
 	glow.visible = false
 	range = 8
 	mat.set_shader_parameter("range", 8)
-	self.scale = Vector3(2.5,2.5,2.5)
+	self.scale = Vector3(2.7,2.7,2.7)
 var areplace:float = 1.0
 func _process(delta: float) -> void:
 	print(mat.get_shader_parameter("range"))
 	if doinganim and not fadeout:
 		range -= delta * 5
+		#range -= delta
 		#range = 4
-		glow.light_energy = lerp(glow.light_energy, 3.0, delta)
+		glow.light_energy = lerp(glow.light_energy, 1.0, delta)
 	if fadeout:
-		areplace = lerp(areplace, 0.0, delta * 7)
+		areplace = lerp(areplace, 0.0, delta * 5)
 		glow.light_energy = lerp(glow.light_energy, 0.0, delta*3)
 		
 	mat.set_shader_parameter("range", range)
@@ -69,7 +70,7 @@ func anim(delay):
 	mat.set_shader_parameter("range", 8)
 	doinganim = true
 
-	await(get_tree().create_timer(1.5 ).timeout)
+	await(get_tree().create_timer(2).timeout)
 	fadeout = true
 func stop():
 	glow.visible = false

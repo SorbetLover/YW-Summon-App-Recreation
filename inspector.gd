@@ -51,17 +51,17 @@ func showMedal(yokai, curmedal = 0):
 		"hanako san":
 			$name.text = "Hanako-san			"
 			
-	$compw.text = "Compatible with"
-	if get_parent().medals.get(yokai).get("compatible") != null:
-		for i in get_parent().medals.get(yokai).get("compatible"):
-			match i:
-				"modelu":
-					$compw.text += "\n- Model U"
-				"nate":
-					$compw.text += "\n- Default"
-					
-				_:
-					$compw.text += "\n- " + i.capitalize()
+	#$compw.text = "Compatible with"
+	#if get_parent().medals.get(yokai).get("compatible") != null:
+		#for i in get_parent().medals.get(yokai).get("compatible"):
+			#match i:
+				#"modelu":
+					#$compw.text += "\n- Model U"
+				#"nate":
+					#$compw.text += "\n- Default"
+					#
+				#_:
+					#$compw.text += "\n- " + i.capitalize()
 				
 
 func _process(delta: float) -> void:
