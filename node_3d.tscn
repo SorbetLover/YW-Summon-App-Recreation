@@ -417,7 +417,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_tr4f7")
 script = ExtResource("14_3v7ru")
 
 [node name="spiral" parent="." unique_id=1431524038 instance=ExtResource("15_3v7ru")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.3, 0, 0, 0, 0.2990159, 0, 0, 0, 0.3, 0, 0, 0)
 script = ExtResource("16_tcnuu")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1007511255]
