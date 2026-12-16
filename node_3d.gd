@@ -605,6 +605,14 @@ var medals = {
 	"nayu kuruhoshi": {
 		"tribe": "mysterious",
 		"game": "yg"		
+	},
+	"dorian electra": {
+		"tribe": "shady",
+		"game": "other"		
+	},
+	"melanie martinez": {
+		"tribe": "charming",
+		"game": "other"		
 	}
 }
 var inspecting = false
@@ -883,18 +891,18 @@ func tribething(stribe, type = 0):
 	match type:
 		0:
 			await(get_tree().create_timer(0.15).timeout)
-			$timg1.scale = Vector3(0.5,0.5,0.5)
+			$timg1.scale = Vector3(0.7,0.7,0.7)
 			$timg1.rotation = Vector3(deg_to_rad(-90),deg_to_rad(0),deg_to_rad(0))
 			$timg2.rotation = $timg1.rotation
-			$timg2.scale = $timg1.scale + Vector3(0.05,0.05,0.05)
+			$timg2.scale = $timg1.scale + Vector3(0.1,0.1,0.1)
 			$timg1.texture = load("res://tribes/"+tribe+".png")
 			$timg2.texture = load("res://tribes/"+tribe+".png")
 			$timg1.modulate.a = 1;
 			$timg2.modulate.a = 0.35;
 			var uhh = get_tree().create_tween().set_parallel(true)
 			var uhh2 = get_tree().create_tween().set_parallel(true)
-			uhh.tween_property($timg1, "scale", Vector3(0.7,0.7,0.7), 1.9)
-			uhh2.tween_property($timg2, "scale", Vector3(1.1,1.1,1.1), 1.9)
+			uhh.tween_property($timg1, "scale", Vector3(1.1,1.1,1.1), 1.9)
+			uhh2.tween_property($timg2, "scale", Vector3(1.3,1.3,1.3), 1.9)
 			await(get_tree().create_timer(0.5).timeout)
 			var uhhw = get_tree().create_tween().set_parallel(true)
 			var uhhw2 = get_tree().create_tween().set_parallel(true)
@@ -1221,6 +1229,9 @@ func sequencef(lemedal):
 				#await get_tree().create_timer(1).timeout
 			var ass = get_tree().create_tween()
 			ass.tween_property(lemedal, "position", Vector3(0,0.55,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+			ass.tween_callback(func():
+				$Ubg.anim(true)
+			)
 			var hh = func():
 				var ej = 2
 				#match song:
@@ -1259,6 +1270,7 @@ func sequencef(lemedal):
 			putted = false		
 			endsequence(lemedal)
 			$spiral.stop()
+			$Ubg.anim(false)
 			
 		elif watches[watch] == "dream":
 			#if loadedmedals[curmedal].get_meta("type")

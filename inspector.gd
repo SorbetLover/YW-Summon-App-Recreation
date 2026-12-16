@@ -66,7 +66,7 @@ func showMedal(yokai, curmedal = 0):
 
 func _process(delta: float) -> void:
 	#$SubViewportContainer/SubViewport/MeshInstance3D.rotation.x += 1 * delta;
-	$SubViewportContainer/SubViewport/MeshInstance3D.rotate_z(1*delta)
+	$SubViewportContainer/SubViewport/MeshInstance3D.rotate_z(1*delta				)
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		var eh = get_tree().create_tween().tween_property(self, "modulate:a", 0, 0.25)
