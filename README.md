@@ -34,7 +34,7 @@ Currently has the medal types:
 
   Eyepo's medal taken from [Eyepo's twitter account](https://x.com/EyepoYKW)
   
-  Black Diamond's medal, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made by SorbetLover
+  Black Diamond's medal, Dorian Electra, Melanie Martinez, Underscores, Y Gakuen medallium icons and medal backs, summoning spiral mesh, were made by SorbetLover
 
   Ratty and Nyaruban medal frames made by SorbetLover and their drawings taken from the [site](https://toy.bandai.co.jp/ja/series/bariba_reverse/)
 
