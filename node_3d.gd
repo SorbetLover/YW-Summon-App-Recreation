@@ -31,8 +31,8 @@ var looppos:Dictionary = {
 var watchcomp:Dictionary = {
 	"nate": [""],
 	"model0": ["", "_c", "_z", "_b"],
-	"modelu": ["", "_c", "_z","_b", "_e", "_m", "_u", "_t", "_y", "_baribamedal", "_chained"],
-	"dream": ["", "_c", "_z", "_b", "_e", "_m", "_u", "_t", "_y", "_baribamedal", "_dream"],
+	"modelu": ["", "_c", "_z","_b", "_e", "_m", "_u", "_t", "_baribamedal", "_chained"],
+	"dream": ["", "_c", "_z", "_b", "_e", "_m", "_u", "_t", "_baribamedal", "_dream"],
 	"ysp": ["_y"],
 	"ur": ["_y"],
 	
@@ -714,7 +714,8 @@ func _init() -> void:
 	var ywatch = preloads[0].instantiate()
 	ywatch.name = "ywatch"
 	add_child(ywatch)
-	$ywatch/AnimationPlayer.play("open")
+	if watches[watch] == "nate":
+		$ywatch/AnimationPlayer.play("open")
 	var timg1 = Sprite3D.new()
 	timg1.texture = load("res://tribes/brave.png")
 	timg1.position.y = 1
@@ -1331,6 +1332,8 @@ func sequencef(lemedal):
 			$Ubg.anim(false)
 			
 		elif watches[watch] == "dream":
+			var randline:String = str(randi_range(1,7))
+			### DREAMSUMMON
 			#if loadedmedals[curmedal].get_meta("type")
 			if ResourceLoader.exists("res://sounds/yokai/"+curYokai+".ogg"):
 				$yokainame.stream = load("res://sounds/yokai/"+curYokai+".ogg");
@@ -1343,7 +1346,7 @@ func sequencef(lemedal):
 
 			await get_tree().create_timer($AudioStreamPlayer2D.stream.get_length()).timeout
 			#$AudioStreamPlayer2D.stream = load("res://sounds/dream/roulette.ogg");
-			$AudioStreamPlayer2D.stream = load("res://sounds/dream/roulette/"+str(randi_range(1,7))+".ogg");
+			$AudioStreamPlayer2D.stream = load("res://sounds/dream/roulette/"+randline+".ogg");
 			$AudioStreamPlayer2D.play(); 
 			await get_tree().create_timer($AudioStreamPlayer2D.stream.get_length() - 1).timeout
 			$AudioStreamPlayer2D.stream = load("sounds/"+watches[watch]+"/"+song+".ogg");
@@ -1381,14 +1384,14 @@ func sequencef(lemedal):
 			var uh = 10
 			if $dreamlights.won == true:
 				#$AudioStreamPlayer2D.stream = load("res://sounds/dream/roulettewin.ogg");
-				$AudioStreamPlayer2D.stream = load("res://sounds/dream/wins/"+str(randi_range(1,7))+".ogg");
+				$AudioStreamPlayer2D.stream = load("res://sounds/dream/wins/"+randline+".ogg");
 				
 				var ar = func():
 					await get_tree().create_timer(3).timeout
 					$dreamlights.sequence(0)
 				ar.call()
 			else:
-				$AudioStreamPlayer2D.stream = load("res://sounds/dream/loses/"+str(randi_range(1,7))+".ogg");
+				$AudioStreamPlayer2D.stream = load("res://sounds/dream/loses/"+randline+".ogg");
 				var ar = func():
 					await get_tree().create_timer(3).timeout
 					$dreamlights.sequence(3)

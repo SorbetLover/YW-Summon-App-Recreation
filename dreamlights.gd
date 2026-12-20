@@ -11,6 +11,7 @@ func toggle(dd):
 		i.visible = dd
 var won = false
 var maxloop = 1
+var maxloope = 1
 var loopt = 0.05
 var backw = false
 var loop = false
@@ -22,43 +23,17 @@ var songlen = 0
 
 var tbt = 1
 var resultlight = 0
+var clight:int = 0;
+var lightlerp:float = 0
 #var elapmult = 0.0
 func _process(delta: float) -> void:
+
 	if loop:
-		curtime += delta
-		elap += delta                      
-		var step_duration: float = ((songlen-3) / float(maxloop))
-		#var step_duration: float = ((songlen-3) / float(maxloop)) * (( get_node("/root/Node3D/AudioStreamPlayer2D").get_playback_position() / get_node("/root/Node3D/AudioStreamPlayer2D").stream.get_length()) * 300 )
-		if step_duration <= 0:
-			step_duration = 0.01
-		#print(step_duration)
-
-		while curtime >= step_duration and loop:
-			curtime -= step_duration
-
-			for i in get_children():
-				i.visible = false
-			get_node("light" + str(curthing)).visible = true
-
-			ellop += 1
-
-			if ellop + 0.001 >= float(maxloop):        
-				loop = false
-				print("loop finished")
-				
-				resultlight = (int(maxloop) - 1) % 8 + 1
-				get_node("light" + str(resultlight)).visible = true
-				won = (resultlight % 2 == 1)
-				print("calling proceed")
-			else: 
-				if backw:
-					curthing -= 1
-					if curthing < 1:
-						curthing = 8
-				else:
-					curthing += 1
-					if curthing > 8:
-						curthing = 1
+		lightlerp = lerp(lightlerp, float(maxloope*2), (1/songlen)*delta)
+		var clight = wrapi(lightlerp, 1, 9)
+		for i in get_children():
+			i.visible = false;
+		get_node("light"+str(clight)).visible = true
 func sequence(wich):
 	if get_parent().dream_tribecolor == true:
 		var color: Color
@@ -82,7 +57,7 @@ func sequence(wich):
 			"kaima":
 				color = Color("FFFFFF")
 			"enma":
-				color = Color("5900b6ff")
+				color = Color("a300ffff")
 			_:
 				color = Color(1.496, 0.0, 0.0, 1.0)
 		for i in get_children():
@@ -92,6 +67,10 @@ func sequence(wich):
 			mat.albedo_color = color
 			mat.emission = color
 			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			if i.name == "lightrot":
+				i.get_node("lightrotd").material_override = mat
+				mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+				continue
 			mi.material_override = mat		
 	else:
 		var color = Color(1.496, 0.0, 0.0, 1.0)
@@ -101,12 +80,20 @@ func sequence(wich):
 			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			mat.albedo_color = color
 			mat.emission = color
-			mi.material_override = mat	
 			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			if i.name == "lightrot":
+				mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+				i.get_node("lightrotd").material_override = mat
+				continue
+			mi.material_override = mat	
 			
 
 	if wich == -1:
 		for i in get_children():
+			if i.name == "lightrot":
+				i.get_node("lightrotd").visible = true
+				i.get_node("lightrotd").material_override.a = 1
+				continue
 			i.visible = false
 			i.material_override.albedo_color.a = 1
 		#tbt = 0.4
@@ -237,6 +224,10 @@ func sequence(wich):
 
 	elif wich == 1:
 		for i in get_children():
+			if i.name == "lightrot":
+				i.get_node("lightrotd").visible = false
+				i.get_node("lightrotd").material_override.albedo_color.a = 1
+				continue
 			i.visible = false
 			i.material_override.albedo_color.a = 1
 		curthing   = 1
@@ -244,8 +235,10 @@ func sequence(wich):
 		elap       = 0.0
 		ellop      = 0
 		loopt      = 0.05
+		lightlerp = 0.0
 		#maxloop    = randi_range(64+22, 82+22) + 128  
-		maxloop = int(songlen) * 20 + randi_range(0, 8)
+		maxloope = int(songlen) * 20 + randi_range(0, 8)
+		#maxloop = int(songlen) * 20 + randi_range(0, 8)
 		loop       = true
 		#elapmult = 1
 		#print(songlen)
@@ -295,5 +288,9 @@ func res():
 		
 		await get_tree().create_timer(1).timeout
 		for i in get_children():
+			if i.name == "lightrot":
+				i.get_node("lightrotd").visible = false
+				i.get_node("lightrotd").material_override.albedo_color.a = 0
+				continue
 			i.visible = false
 			i.material_override.albedo_color.a = 1

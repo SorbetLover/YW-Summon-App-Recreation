@@ -18,7 +18,7 @@ func _ready() -> void:
 	self.scale = Vector3(2.7,2.7,2.7)
 var areplace:float = 1.0
 func _process(delta: float) -> void:
-	print(mat.get_shader_parameter("range"))
+	#print(mat.get_shader_parameter("range"))
 	if doinganim:
 		range -= delta * 4
 	if doinganim and not fadeout:
