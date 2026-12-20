@@ -19,13 +19,14 @@ func _ready() -> void:
 var areplace:float = 1.0
 func _process(delta: float) -> void:
 	print(mat.get_shader_parameter("range"))
+	if doinganim:
+		range -= delta * 4
 	if doinganim and not fadeout:
-		range -= delta * 5
 		#range -= delta
 		#range = 4
 		glow.light_energy = lerp(glow.light_energy, 1.0, delta)
 	if fadeout:
-		areplace = lerp(areplace, 0.0, delta * 5)
+		areplace = lerp(areplace, 0.0, delta * 3)
 		glow.light_energy = lerp(glow.light_energy, 0.0, delta*3)
 		
 	mat.set_shader_parameter("range", range)
@@ -70,7 +71,7 @@ func anim(delay):
 	mat.set_shader_parameter("range", 8)
 	doinganim = true
 
-	await(get_tree().create_timer(2).timeout)
+	await(get_tree().create_timer(3).timeout)
 	fadeout = true
 func stop():
 	glow.visible = false

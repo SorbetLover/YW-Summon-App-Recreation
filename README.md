@@ -39,6 +39,8 @@ Currently has the medal types:
   Ratty and Nyaruban medal frames made by SorbetLover and their drawings taken from the [site](https://toy.bandai.co.jp/ja/series/bariba_reverse/)
 
   Side by side medals idea taken from [Mathkk](https://github.com/Mathkk)
+
+  Blaster sounds shared by Math and dumped by Calliste
 </details>
 
 # **Disclaimer**

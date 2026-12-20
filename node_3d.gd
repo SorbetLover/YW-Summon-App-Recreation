@@ -43,6 +43,7 @@ var medals = {
 		"tribe": "charming",
 		"compatible": ["modelu", "nate","dream","ysp","ur"],
 		"game": "1",
+		"bfunc": "attacker",
 		"hasdream": true
 	
 	},
@@ -55,18 +56,21 @@ var medals = {
 	},
 	"hovernyan": {
 		"tribe": "brave",
+		"bfunc": "attacker",
 		"compatible": ["modelu", "dream", "model0"],
 		"game": "2",
 		"hasdream": true
 		
 	},		
 	"unkaind": {
+		"bfunc": "healer",
 		"tribe": "kaima",
 		"compatible": [ "modelu", "dream", "model0"],
 		"game": "2",
 		"hasdream": true
 	},
 	"kyubi": {
+		"bfunc": "attacker",
 		"tribe": "mysterious",
 		"compatible": ["modelu", "dream", "nate"],
 		"game": "1",
@@ -80,17 +84,20 @@ var medals = {
 		"hasdream": false
 	},
 	"alicktokat": {
+		"bfunc": "boss",
 		"tribe": "tough",
 		"compatible": ["modelu","dream", "model0"],
 		"game": "b1",
-		"flags": ["enmarelated"],
+		"flags": ["enmarelated", "boss"],
 		"hasdream": false
 	},
 	"duke doggy": {
 		"tribe": "brave",
 		"compatible": [ "modelu","dream", "model0"],
 		"game": "b1",
-		"flags": ["enmarelated"],
+		"bfunc": "boss",
+		
+		"flags": ["enmarelated", "boss"],
 		"hasdream": false
 	},
 	"duke drooly": {
@@ -104,6 +111,7 @@ var medals = {
 		"tribe": "enma",
 		"compatible": ["modelu", "dream"],
 		"game": "b1",
+		"bfunc": "attacker",
 		"hasdream": true
 	},
 	"kyubot": {
@@ -157,6 +165,7 @@ var medals = {
 	"babblong": {
 		"tribe": "slippery",
 		"compatible": ["nate", "modelu", "dream"],
+		"bfunc": "ranger",
 		"game": "1",
 		"hasdream": true
 	},	
@@ -180,23 +189,27 @@ var medals = {
 	},
 	"terrorpotta": {
 		"tribe": "tough",
+		"bfunc": "ranger",
 		"compatible": ["modelu", "dream", "model0"],
 		"game": "2",
 		"hasdream": false
 	},
 	"dracunyan": {
+		"bfunc": "attacker",
 		"tribe": "shady",
 		"compatible": ["modelu", "dream", "model0"],
 		"game": "2",
 		"hasdream": true
 	},
 	"komasan": {
+		"bfunc": "attacker",
 		"tribe": "charming",
 		"game": "1",
 		"compatible": ["modelu", "dream", "nate"],
 		"hasdream": true
 	},
 	"smogmella": {
+		"bfunc": "attacker",
 		"tribe": "mysterious",
 		"compatible": ["modelu", "model0", "dream"],
 		"game": "2",
@@ -209,12 +222,14 @@ var medals = {
 		"hasdream": false
 	},
 	"starry noko": {
+		"bfunc": "attacker",
 		"tribe": "slippery",
 		"compatible": ["modelu", "dream", "model0"],
 		"game": "b1",
 		"hasdream": false
 	},
 	"whisper": {
+		"bfunc": "ranger",
 		"tribe": "slippery",
 		"compatible": ["modelu", "dream", "model0"],
 		"game": "1",
@@ -224,12 +239,14 @@ var medals = {
 	"mimikin": {
 		"tribe": "tough",
 		"game": "2",
+		"bfunc": "tank",
 		"compatible": ["modelu", "dream", "model0"],
 		"hasdream": false
 	},
 	"lamedian": {
 		"tribe": "eerie",
 		"compatible": ["modelu", "nate", "dream"],
+		"bfunc": "attacker",
 		"game": "1",
 		"hasdream": false
 	},
@@ -248,6 +265,7 @@ var medals = {
 	"snee": {
 		"tribe": "brave",
 		"game": "1",
+		"bfunc": "attacker",
 		"compatible": ["dream", "nate", "modelu"],
 		"hasdream": true
 	},
@@ -258,17 +276,20 @@ var medals = {
 	#},
 	"corptain": {
 		"tribe": "brave",
+		"bfunc": "tank",
 		"game": "1",
 		"compatible": ["dream", "modelu", "nate"],
 		"hasdream": false
 	},
 	"blizzaria": {
 		"tribe": "charming",
+		"bfunc": "attacker",
 		"game": "1",
 		"compatible": ["dream", "modelu", "nate"],
 		"hasdream": true
 	},	
 	"toiletta": {
+		"bfunc": "attacker",
 		"tribe": "eerie",
 		"game": "2",
 		"compatible": ["dream", "modelu", "model0"],
@@ -301,12 +322,14 @@ var medals = {
 	"casanono": {
 		"tribe": "mysterious",
 		"compatible": ["modelu", "dream", "nate"],
+		"bfunc": "attacker",
 		"game": "1",
 		"hasdream": false
 	},
 	"casanuva": {
 		"tribe": "mysterious",
 		"game": "1",
+		"bfunc": "healer",
 		"compatible": ["modelu", "dream", "nate"],
 		"hasdream": true
 	},
@@ -338,6 +361,7 @@ var medals = {
 	"gargaros": {
 		"tribe": "tough",
 		"compatible": ["modelu", "dream", "model0"],
+		"bfunc": "attacker",
 		"game": "1",
 		"hasdream": true
 	},
@@ -345,6 +369,7 @@ var medals = {
 	"pinkipoo": {
 		"tribe": "charming",
 		"compatible": ["modelu", "dream", "nate"],
+		"bfunc": "healer",
 		"game": "1",
 		"hasdream": false
 	},
@@ -360,6 +385,7 @@ var medals = {
 		"tribe": "charming",
 		"compatible": ["modelu", "dream", "model0"],
 		"game": "2",
+		"bfunc": "healer",
 		"hasdream": true
 	},
 		
@@ -387,6 +413,7 @@ var medals = {
 	"poofessor": {
 		"tribe": "shady",
 		"compatible": ["modelu", "dream", "nate"],
+		"bfunc": "ranger",
 		"game": "1",
 		"hasdream": false,
 		"legend": true
@@ -402,6 +429,7 @@ var medals = {
 	"untidy": {
 		"tribe": "kaima",
 		"compatible": ["modelu", "dream", "model0"],
+		"bfunc": "ranger",
 		"game": "2",
 		"hasdream": true
 	},
@@ -409,16 +437,19 @@ var medals = {
 		"tribe": "kaima",
 		"game": "2",
 		"compatible": ["modelu", "dream", "model0"],
+		"bfunc": "ranger",
 		"hasdream": true
 	},
 	"unkeen": {
 		"tribe": "kaima",
 		"game": "2",
 		"compatible": ["modelu", "dream", "model0"],
+		"bfunc": "attacker",
 		"hasdream": true
 	},
 	"unfairy": {
 		"tribe": "kaima",
+		"bfunc": "ranger",
 		"game": "2",
 		"compatible": ["modelu", "dream", "model0"],
 		"hasdream": true
@@ -434,6 +465,7 @@ var medals = {
 	"mirapo": {
 		"tribe": "mysterious",
 		"compatible": ["modelu", "model0", "dream", "nate"],
+		"bfunc": "ranger",
 		"game": "1",
 		"hasdream": true
 	},
@@ -447,11 +479,13 @@ var medals = {
 		"tribe": "slippery",
 		"compatible": ["modelu", "dream", "nate"],
 		"game": "1",
+		"bfunc": "healer",
 		"hasdream": true
 	},
 	"espy": {
 		"tribe": "mysterious",
 		"compatible": ["modelu", "dream", "nate"],
+		"bfunc": "attacker",
 		"game": "1",
 		"hasdream": false
 	},
@@ -464,6 +498,7 @@ var medals = {
 	"castelius max": {
 		"tribe": "tough",
 		"game": "1",
+		"bfunc": "tank",
 		"compatible": ["modelu", "dream", "nate"],
 		"hasdream": true
 	},
@@ -471,23 +506,27 @@ var medals = {
 		"tribe": "heartful",
 		"compatible": ["modelu", "dream", "nate"],
 		"game": "1",
+		"bfunc": "healer",
 		"hasdream": false
 	},
 	"scritchy": {
 		"tribe": "shady",
 		"game": "1",
 		"compatible": ["modelu", "dream", "nate"],
+		"bfunc": "ranger",
 		"hasdream": false
 	},
 	"snortlehog": {
 		"game": "2",
 		"tribe": "brave",
+		"bfunc": "ranger",
 		"compatible": ["modelu", "dream", "model0"],
 		"hasdream": false
 	},
 	"slumberhog": {
 		"tribe": "brave",
 		"game": "2",
+		"bfunc": "tank",
 		"compatible": ["modelu", "dream", "model0"],
 		"hasdream": false
 	},
@@ -495,6 +534,7 @@ var medals = {
 		"tribe": "slippery",
 		"game": "1",
 		"compatible": ["modelu", "dream", "nate"],
+		"bfunc": "ranger",
 		"hasdream": false
 	},
 
@@ -503,6 +543,7 @@ var medals = {
 		"game": "2",
 		"tribe": "brave",
 		"compatible": ["modelu", "dream", "model0"],
+		"bfunc": "attacker",
 		"hasdream": false
 	},
 	"punching baguette": {
@@ -513,6 +554,7 @@ var medals = {
 	},
 	"time keeler": {
 		"game": "2",
+		"bfunc": "tank",
 	
 		"tribe": "brave",
 		"compatible": ["modelu", "dream", "model0"],
@@ -522,6 +564,7 @@ var medals = {
 	
 		"game": "1",
 		"tribe": "brave",
+		"bfunc": "attacker",
 		"compatible": ["modelu", "dream", "nate"],
 		"hasdream": true
 	},
@@ -530,12 +573,14 @@ var medals = {
 		"legend": true,
 		"game": "1",
 		"tribe": "tough",
+		"bfunc": "tank",
 		"compatible": ["modelu", "dream", "model0"],
 		"hasdream": false
 	},
 	"zerberker": {
 		"tribe": "brave",
 		"game": "2",
+		"bfunc": "attacker",
 		"compatible": ["modelu", "dream", "nate"],
 		"hasdream": false
 	},
@@ -571,6 +616,7 @@ var medals = {
 		"tribe": "eerie",
 		"game": "1",
 		"compatible": ["modelu", "dream", "nate", "model0"],
+		"bfunc": "ranger",
 		"hasdream": false
 	},
 	"bluepon": {
@@ -613,6 +659,10 @@ var medals = {
 	"melanie martinez": {
 		"tribe": "charming",
 		"game": "other"		
+	},
+	"underscores": {
+		"tribe": "charming",
+		"game": "other"
 	}
 }
 var inspecting = false
@@ -651,7 +701,7 @@ func _init() -> void:
 		
 		add_child(medal)
 		medal.position = Vector3(0 + me, 0.55, 1)
-		medal.scale = Vector3(0.2, 0.1, 0.1)
+		medal.scale = Vector3(0.105, 0.105, 0.105)
 		medal.rotation = Vector3(0, deg_to_rad(-90), deg_to_rad(90))
 		medal.name = "medal"+i
 		medal.set_meta("type", i)
@@ -942,7 +992,7 @@ func endsequence(lemedal):
 func gmedal():
 	return loadedmedals[curmedal].get_meta("type")
 	
-### summon sequence
+### summon sequence check
 func sequence():
 	stopsettingmedalpos = true
 	if curYokai == null:
@@ -1184,11 +1234,18 @@ func sequencef(lemedal):
 				$yokainame.play(); 
 				$yokainame.volume_db = 7
 				ynl = $yokainame.stream.get_length()
+			await get_tree().create_timer(ynl+0.2).timeout	
+				
+			if lemedal.get_meta("type") == "_b" && getyokai().get("bfunc") != "boss":
+				$AudioStreamPlayer2D.stream = load("res://sounds/modelu/blasters/"+getyokai().get("bfunc")+".ogg");
+				ynl = $AudioStreamPlayer2D.stream.get_length() - 1
+				$AudioStreamPlayer2D.play()
+				
 			if medals.get(curYokai).get("tribe") == "enma" || ["aristokat", "duke doggy", "zazel", "zazelmare", "alicktokat", "duke drooly"].has(curYokai):
 				await get_tree().create_timer(ynl).timeout	
 				$other.stream = load("res://sounds/modelu/enmafinal.ogg");
 				$other.play(); 
-				$other.volume_db = 2
+				$other.volume_db = 0
 			else:
 				await get_tree().create_timer(ynl).timeout	
 				$other.volume_db = 0
@@ -1204,6 +1261,8 @@ func sequencef(lemedal):
 
 
 			$Ubg.anim(false)
+
+			#### MODELUSUMMON
 			var sass = get_tree().create_tween()
 			$modelulight.anim(false, 0,0)
 			sass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.20)
@@ -1220,7 +1279,6 @@ func sequencef(lemedal):
 			if lang == "ptbr/":
 				lang = ""
 			await get_tree().create_timer(1).timeout
-				
 			tribething(song)
 			$tribesong.stream = load("sounds/"+watches[watch]+"/"+lang+song+".ogg");
 			$tribesong.volume_db = 0
@@ -1471,7 +1529,7 @@ func sequencef(lemedal):
 					$other.play(); 
 					#await get_tree().create_timer($AudioStreamPlayer2D.stream.get_length()).timeout	
 					await get_tree().create_timer(0.5).timeout	
-					$AudioStreamPlayer2D.volume_db = 5
+					#$AudioStreamPlayer2D.volume_db = 5
 
 					$AudioStreamPlayer2D.stream = load("sounds/ysp/earth walker/insert.ogg");
 					$AudioStreamPlayer2D.play(); 
