@@ -995,8 +995,12 @@ func gmedal():
 	
 ### summon sequence check
 func sequence():
+	$other.volume_db = 0
+	$AudioStreamPlayer2D.volume_db = 0
+	$tribesong.volume_db = 0
+	$yokainame.volume_db = 0
 	stopsettingmedalpos = true
-	if curYokai == null:
+	if curYokai == null:	
 		return
 	if inspecting || changingmedals:
 		return
@@ -1229,13 +1233,13 @@ func sequencef(lemedal):
 				_: t=  $tribesong.stream.get_length()
 			await get_tree().create_timer(t).timeout
 			
-			var ynl:float = 0.5
+			var ynl:float = 0.1
 			if ResourceLoader.exists("res://sounds/yokai/"+curYokai+".ogg"):
 				$yokainame.stream = load("res://sounds/yokai/"+curYokai+".ogg");
 				$yokainame.play(); 
 				$yokainame.volume_db = 7
 				ynl = $yokainame.stream.get_length()
-			await get_tree().create_timer(ynl+0.2).timeout	
+			await get_tree().create_timer(ynl).timeout	
 				
 			if lemedal.get_meta("type") == "_b" && getyokai().get("bfunc") != "boss":
 				$AudioStreamPlayer2D.stream = load("res://sounds/modelu/blasters/"+getyokai().get("bfunc")+".ogg");
@@ -1243,12 +1247,10 @@ func sequencef(lemedal):
 				$AudioStreamPlayer2D.play()
 				
 			if medals.get(curYokai).get("tribe") == "enma" || ["aristokat", "duke doggy", "zazel", "zazelmare", "alicktokat", "duke drooly"].has(curYokai):
-				await get_tree().create_timer(ynl).timeout	
 				$other.stream = load("res://sounds/modelu/enmafinal.ogg");
 				$other.play(); 
 				$other.volume_db = 0
 			else:
-				await get_tree().create_timer(ynl).timeout	
 				$other.volume_db = 0
 				if song == "legend":
 					$other.stream = load("res://sounds/modelu/UAppearLegendary.ogg");
@@ -1424,7 +1426,7 @@ func sequencef(lemedal):
 			match curYokai:
 
 				"ninetail":
-					$AudioStreamPlayer2D.volume_db = 5
+					$AudioStreamPlayer2D.volume_db = 2
 					
 					$other.stream = load("res://sounds/medal_insert.ogg");
 					$other.play(); 
