@@ -16,9 +16,13 @@ Currently has the medal types:
 * Buster
 * Treasure
 * Y
+
+Note, Alien Watch is missing sounds, so its still a wip
+
 <details>
   <summary>Credits</summary>
-  
+  Aristokat and Duke Doggy's voices dumped by [Frost Shogunyan](https://www.youtube.com/@frostshogunyan/videos)
+
   Ninetail, Kengo Benimaru & Earth Walker's transformation sounds, YSP watch "Y" insert line & UR Watch's insert line taken from ["Hopper 321 zx AMIGO"](https://www.youtube.com/@hopper321zxsuperbombermanr9) on youtube
   
   Some of the watches' sounds shared by [incineroarfan](https://x.com/incineroarfan) 

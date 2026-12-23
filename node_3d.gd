@@ -20,7 +20,7 @@ var canrotatemedal:bool = true
 var stopsettingmedalpos:bool = false
 #var defaultGroundColor = [23,31,35]
 #var watches = ["modelu", "dream", "nate", "ysp", "ur", "model0"]
-var watches:Array = ["nate", "model0", "modelu", "dream", "ysp", "ur"]
+var watches:Array = ["nate", "model0", "modelu", "dream", "ysp", "ur", "alien"]
 var allmedalsuf = ["", "_z","_c", "_e", "_m", "_u", "_dream","_b", "_chained", "_t", "_y", "_baribamedal"]
 var model_0_looping:bool = false
 var looptribe = null
@@ -35,7 +35,7 @@ var watchcomp:Dictionary = {
 	"dream": ["", "_c", "_z", "_b", "_e", "_m", "_u", "_t", "_baribamedal", "_dream"],
 	"ysp": ["_y"],
 	"ur": ["_y"],
-	
+	"alien": ["_y"]
 	
 }
 var medals = {
@@ -765,12 +765,26 @@ func startsequence(lemedal):
 	if curYokai == null:
 		return
 	putted = true
+	if watches[watch] == "alien":
+		alienstartsequence(lemedal)
+		return;
 	var ass = get_tree().create_tween()
 	ass.tween_property(lemedal, "position", Vector3(0, 0.55,0.15),0.1)
 	ass.tween_callback(sequence)
 	for i in loadedmedals:
 		if i != lemedal:
 			get_tree().create_tween().tween_property(i, "position:z", 2.5, 0.25)
+func alienstartsequence(lemedal):
+	$ywatch/AnimationPlayer.play("open")
+	await get_tree().create_timer(0.5).timeout
+	
+	var ass = get_tree().create_tween()
+	ass.tween_property(lemedal, "position", Vector3(0, 0.9, 0.15),0.1)
+	ass.tween_callback(sequence)
+	for i in loadedmedals:
+		if i != lemedal:
+			get_tree().create_tween().tween_property(i, "position:z", 2.5, 0.25)
+	
 func calcmedalx(upd:bool = true):
 	var me = 0 - curmedal
 	for i in loadedmedals:
@@ -1032,7 +1046,7 @@ func sequence():
 		if not watches[watch] == "" && not gmedal() == "":
 			incompatible(lemedal)
 			return
-	if wat == "ysp" or wat == "ur":
+	if wat == "ysp" or wat == "ur" or wat == "alien":
 		if gmedal() == "_y":
 			sequencef(lemedal)
 			return
@@ -1071,8 +1085,17 @@ func sequence():
 	print("medal compatibility failed")
 func wrongway(lemedal):	
 	print("WRONGWAY")
-	var ass = get_tree().create_tween()
-	ass.tween_property(lemedal, "position", Vector3(0,0.55,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+	if watches[watch] == "alien":
+		var ass = get_tree().create_tween()
+		ass.tween_property(lemedal, "position", Vector3(0,0.9,0), 0.10)
+		ass.tween_callback(func():
+			var ass2 = get_tree().create_tween()
+			ass2.tween_property(lemedal, "position", Vector3(0,0.7,0), 0.10)
+
+		)
+	else:
+		var ass = get_tree().create_tween()
+		ass.tween_property(lemedal, "position", Vector3(0,0.55,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	if watches[watch] == "ysp":
 		$other.stream = load("sounds/medal_insert.ogg")
 		$other.play()
@@ -1122,20 +1145,37 @@ func wrongway(lemedal):
 			$other.stream = load("sounds/wrong_nate.ogg");
 			$other.play()
 			await get_tree().create_timer(1).timeout
-	
-	var wass = get_tree().create_tween()
-	wass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.20)
-	wass.tween_callback(func():
-		putted = false
-		stopsettingmedalpos = false
-	
-	)
+	if watches[watch] == "alien":
+		var ass = get_tree().create_tween()
+		ass.tween_property(lemedal, "position", Vector3(0,0.9,0), 0.20)
+		$ywatch/AnimationPlayer.play("close")
+		ass.tween_callback(func():
+			var wass = get_tree().create_tween()
+			wass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.10)
+			wass.tween_callback(func():
+				putted = false
+				stopsettingmedalpos = false
+			)
+		)
+	else:
+		var wass = get_tree().create_tween()
+		wass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.20)
+		wass.tween_callback(func():
+			putted = false
+			stopsettingmedalpos = false
+		
+		)
 
 			
 func incompatible(lemedal):
 	putted = true
-	var ass = get_tree().create_tween()
-	ass.tween_property(lemedal, "position", Vector3(0,0.55,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+	if watches[watch] == "alien":
+		var ass = get_tree().create_tween()
+		ass.tween_property(lemedal, "position", Vector3(0,0.7,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+	
+	else:
+		var ass = get_tree().create_tween()
+		ass.tween_property(lemedal, "position", Vector3(0,0.55,0), 0.20).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	if watches[watch] == "model0":
 		$AudioStreamPlayer2D.stream = load("sounds/model0/insert.ogg");
 		$AudioStreamPlayer2D.play(); 
@@ -1185,13 +1225,28 @@ func incompatible(lemedal):
 	await get_tree().create_timer($other.stream.get_length() - 2).timeout
 	$Sprite2D.incompatible(curYokai, watches[watch])
 	await get_tree().create_timer(0.6).timeout
-	var sass = get_tree().create_tween()
-	sass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.20)
-	sass.tween_callback(func():
-		putted = false
-		stopsettingmedalpos = false
-		#changingmedals = false
-	)
+	if watches[watch] == "alien":
+		var ass = get_tree().create_tween()
+		ass.tween_property(lemedal, "position", Vector3(0,0.9,0), 0.20)
+		ass.tween_callback(func():
+			$ywatch/AnimationPlayer.play("close")
+			var wass = get_tree().create_tween()
+			wass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.10)
+			wass.tween_callback(func():
+				putted = false
+				stopsettingmedalpos = false
+			)
+		)
+	else:
+		var sass = get_tree().create_tween()
+		sass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.20)
+		sass.tween_callback(func():
+			putted = false
+			stopsettingmedalpos = false
+			#if watches[watch] == "alien":
+				#$ywatch/AnimationPlayer.play("close")
+			#changingmedals = false
+		)
 func sequencef(lemedal):
 	if inspecting == true:
 		return
@@ -1589,6 +1644,7 @@ func sequencef(lemedal):
 						)
 					)
 		elif watches[watch] == "model0":
+		
 			var lang = language+"/"
 			if lang == "ptbr/":
 				lang = ""
@@ -1650,6 +1706,37 @@ func sequencef(lemedal):
 			#get_tree().create_tween().tween_property($WorldEnvironment.environment.sky.sky_material, "ground_bottom_color:b", defaultGroundColor[2]/255.0, 1)
 			$spiral.stop()
 			endsequence(lemedal)
+		elif watches[watch] == "alien":
+			$AudioStreamPlayer2D.stream = load("res://sounds/alien/alien.ogg")
+			#await(get_tree().create_timer(0.3).timeout)
+			var ass2 = get_tree().create_tween()
+			ass2.tween_property(lemedal, "position", Vector3(0,0.7,0), 0.10)
+			ass2.tween_callback(func():
+				$AudioStreamPlayer2D.play()
+			)
+			await spacekey
+			$AudioStreamPlayer2D.stream = load("res://sounds/alien/alien overdrive.ogg")
+			$ywatch/AnimationPlayer.play("close")
+			await(get_tree().create_timer(0.2).timeout)
+			$AudioStreamPlayer2D.play()
+			await(get_tree().create_timer(0.3).timeout)
+			await(get_tree().create_timer(1.5).timeout)
+			if ResourceLoader.exists("res://sounds/yokai/"+curYokai+".ogg"):
+				$yokainame.stream = load("res://sounds/yokai/"+curYokai+".ogg");
+				$yokainame.volume_db = 7
+				$yokainame.play(); 
+				await get_tree().create_timer($yokainame.stream.get_length()).timeout	
+				var ass = get_tree().create_tween()
+				ass.tween_property(lemedal, "position", Vector3(0,0.9,0), 0.20)
+				ass.tween_callback(func():
+					$ywatch/AnimationPlayer.play("close")
+					var wass = get_tree().create_tween()
+					wass.tween_property(lemedal, "position", Vector3(0,0.55,1), 0.10)
+					wass.tween_callback(func():
+						putted = false
+						stopsettingmedalpos = false
+					)
+				)
 		else:
 			print("invalid")
 		

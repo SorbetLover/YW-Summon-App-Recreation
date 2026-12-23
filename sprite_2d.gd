@@ -198,6 +198,8 @@ func incompatible(yokai, watch):
 			wtc = "YSP Watch"
 		"ur":
 			wtc = "UR Watch"
+		"alien":
+			wtc = "Alien Watch"
 	yokai = yokai.capitalize()		
 	match yokai.to_lower():
 		"nyanses ii": yokai = "Nyanses II"
